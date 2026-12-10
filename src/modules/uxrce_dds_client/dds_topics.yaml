@@ -45,8 +45,11 @@ publications:
     type: px4_msgs::msg::PositionSetpointTriplet
     rate_limit: 5.
 
+  # grazer: was unlimited (~190 Hz, 26% of the FC->companion link); the SE3
+  # node does not use it.
   - topic: /fmu/out/sensor_combined
     type: px4_msgs::msg::SensorCombined
+    rate_limit: 50.
 
   - topic: /fmu/out/timesync_status
     type: px4_msgs::msg::TimesyncStatus
@@ -62,9 +65,10 @@ publications:
     type: px4_msgs::msg::VehicleLandDetected
     rate_limit: 5.
 
+  # grazer: 50 -> 10 Hz; q duplicates vehicle_odometry.q (sent at 100 Hz).
   - topic: /fmu/out/vehicle_attitude
     type: px4_msgs::msg::VehicleAttitude
-    rate_limit: 50.
+    rate_limit: 10.
 
   - topic: /fmu/out/vehicle_control_mode
     type: px4_msgs::msg::VehicleControlMode
@@ -73,17 +77,20 @@ publications:
   - topic: /fmu/out/vehicle_command_ack
     type: px4_msgs::msg::VehicleCommandAck
 
+  # grazer: 50 -> 10 Hz; the SE3 node only uses it for its lat/lon anchor.
   - topic: /fmu/out/vehicle_global_position
     type: px4_msgs::msg::VehicleGlobalPosition
-    rate_limit: 50.
+    rate_limit: 10.
 
   - topic: /fmu/out/vehicle_gps_position
     type: px4_msgs::msg::SensorGps
     rate_limit: 50.
 
+  # grazer: 50 -> 10 Hz; x/y/z/v duplicate vehicle_odometry, the rest
+  # (origin, dist_bottom, reset deltas, EKF limits) changes slowly.
   - topic: /fmu/out/vehicle_local_position
     type: px4_msgs::msg::VehicleLocalPosition
-    rate_limit: 50.
+    rate_limit: 10.
 
   - topic: /fmu/out/vehicle_odometry
     type: px4_msgs::msg::VehicleOdometry
